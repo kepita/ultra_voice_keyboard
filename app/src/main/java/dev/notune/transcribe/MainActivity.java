@@ -112,6 +112,10 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btn_dictionary).setOnClickListener(v ->
                 startActivity(new Intent(this, DictionaryActivity.class)));
 
+        // Big keys (for big fingers) has its own page.
+        findViewById(R.id.btn_big_keys).setOnClickListener(v ->
+                startActivity(new Intent(this, BigKeysActivity.class)));
+
         modelsButton = findViewById(R.id.btn_models);
         modelsButton.setOnClickListener(v ->
                 startActivity(new Intent(this, ModelsActivity.class)));
@@ -188,6 +192,8 @@ public class MainActivity extends AppCompatActivity {
                 getString(hasModel ? R.string.models_section : R.string.no_model_short));
         findViewById(R.id.img_llm_status).setVisibility(
                 LlmStore.hasModel(this) ? View.VISIBLE : View.GONE);
+        findViewById(R.id.img_big_keys_status).setVisibility(
+                BigKeysPrefs.isEnabled(this) ? View.VISIBLE : View.GONE);
     }
 
     /** "International: <model>", and "English: <model>" when one is set, names in bold. */

@@ -339,4 +339,68 @@
         <item quantity="other">%d frases</item>
         <item quantity="many">%d frases</item>
     </plurals>
+
+    <!-- Big keys: the keyboard for big fingers (BigKeysView) and its settings (BigKeysActivity). -->
+    <string name="big_keys_title">Teclas grandes</string>
+    <string name="big_keys_card_desc">Para dedos grandes e mãos trémulas: um ecrã para falar, letras altas, menos botões pequenos.</string>
+    <string name="btn_big_keys_open">Definições de teclas grandes</string>
+    <string name="big_keys_size">Tamanho das teclas</string>
+    <string name="big_keys_size_normal">Normal</string>
+    <string name="big_keys_size_large">Grande</string>
+    <string name="big_keys_letters">Letras</string>
+    <string name="big_keys_lift">Escrever ao levantar o dedo</string>
+    <string name="big_keys_lift_desc">Mostra a tecla sob o dedo; deslize até à certa e solte.</string>
+    <string name="big_keys_start_speak">Começar a falar</string>
+    <string name="big_keys_start_speak_desc">O teclado abre no ecrã Falar.</string>
+    <string name="big_keys_speak_screen">Ecrã Falar</string>
+    <string name="big_keys_replies">Respostas rápidas</string>
+    <string name="big_keys_replies_hint">Seis frases, uma tecla cada, por esta ordem. Deixe uma vazia para recuperar a sugestão. Com os dois modelos de voz instalados, a 6.ª dá lugar à tecla EN / MULTI.</string>
+    <string name="big_keys_reply_n">Resposta rápida %1$d</string>
+    <string name="big_keys_emoji">Emojis favoritos</string>
+    <string name="big_keys_emoji_hint">Toque num para o mudar.</string>
+    <string name="big_keys_emoji_n">Emoji favorito %1$d</string>
+    <string name="big_keys_read">Ler em voz alta</string>
+    <string name="big_keys_read_desc">Uma tecla Ler que diz a mensagem com a voz do telefone, offline.</string>
+    <string name="big_speak">Falar</string>
+    <string name="big_listening">A ouvir…</string>
+    <string name="big_tap_to_stop">Toque para parar</string>
+    <string name="big_writing">A escrever…</string>
+    <string name="big_edit_listening">Diga o que mudar</string>
+    <string name="big_edit_then_tap">e toque em Editar</string>
+    <string name="big_editing">A editar…</string>
+    <string name="big_edited">✔ Editado</string>
+    <string name="big_edit">Editar</string>
+    <string name="big_paste">Colar</string>
+    <string name="big_clipboard">Área de transferência</string>
+    <string name="big_read">Ler</string>
+    <string name="big_read_stop">Parar</string>
+    <string name="big_read_nothing">Nada para ler</string>
+    <string name="big_read_unavailable">Sem voz</string>
+    <string name="big_undo">Anular</string>
+    <string name="big_redo">Refazer</string>
+    <string name="big_delete">Apagar</string>
+    <string name="big_delete_desc">Apagar: toque para uma letra, mantenha para a última palavra, continue a manter para apagar tudo</string>
+    <string name="big_cleared">Mensagem apagada</string>
+    <string name="big_cleared_undo">Anular</string>
+    <string name="big_space">espaço</string>
+    <string name="big_send">Enviar</string>
+    <string name="big_enter">Enter</string>
+    <string name="big_search">Pesquisar</string>
+    <string name="big_go">Ir</string>
+    <string name="big_next">Seguinte</string>
+    <string name="big_clip_title">Copiado recentemente · toque para adicionar</string>
+    <string name="big_clip_empty">Ainda nada copiado</string>
+    <string name="big_clip_back">Voltar</string>
+    <string name="big_model_english">Modelo de voz: inglês. Toque para multilingue.</string>
+    <string name="big_model_multi">Modelo de voz: multilingue. Toque para inglês.</string>
+    <string name="big_next_layout">Teclado seguinte: %1$s</string>
+    <string name="big_board_desc">Teclas: prima, deslize até à tecla certa, solte para escrever</string>
+    <string-array name="big_keys_default_replies">
+        <item>Sim</item>
+        <item>Não</item>
+        <item>Obrigado</item>
+        <item>Estou a caminho</item>
+        <item>Já te ligo</item>
+        <item>Beijinhos</item>
+    </string-array>
 </resources>

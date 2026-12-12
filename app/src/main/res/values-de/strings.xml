@@ -335,4 +335,68 @@
         <item quantity="one">%d Ausdruck</item>
         <item quantity="other">%d Ausdrücke</item>
     </plurals>
+
+    <!-- Big keys: the keyboard for big fingers (BigKeysView) and its settings (BigKeysActivity). -->
+    <string name="big_keys_title">Große Tasten</string>
+    <string name="big_keys_card_desc">Für große Finger und zittrige Hände: ein Bildschirm zum Sprechen, hohe Buchstaben, weniger kleine Tasten.</string>
+    <string name="btn_big_keys_open">Einstellungen für große Tasten</string>
+    <string name="big_keys_size">Tastengröße</string>
+    <string name="big_keys_size_normal">Normal</string>
+    <string name="big_keys_size_large">Groß</string>
+    <string name="big_keys_letters">Buchstaben</string>
+    <string name="big_keys_lift">Beim Loslassen tippen</string>
+    <string name="big_keys_lift_desc">Zeigt die Taste unter dem Finger; zur richtigen gleiten, dann loslassen.</string>
+    <string name="big_keys_start_speak">Mit Sprechen beginnen</string>
+    <string name="big_keys_start_speak_desc">Die Tastatur öffnet sich mit dem Sprechen-Bildschirm.</string>
+    <string name="big_keys_speak_screen">Sprechen-Bildschirm</string>
+    <string name="big_keys_replies">Schnellantworten</string>
+    <string name="big_keys_replies_hint">Sechs Sätze, je eine Taste, in dieser Reihenfolge. Leer lassen bringt den Vorschlag zurück. Sind beide Sprachmodelle installiert, macht der 6. Platz für die Taste EN / MULTI.</string>
+    <string name="big_keys_reply_n">Schnellantwort %1$d</string>
+    <string name="big_keys_emoji">Lieblings-Emojis</string>
+    <string name="big_keys_emoji_hint">Tippen, um eines zu ändern.</string>
+    <string name="big_keys_emoji_n">Lieblings-Emoji %1$d</string>
+    <string name="big_keys_read">Vorlesen</string>
+    <string name="big_keys_read_desc">Eine Taste Vorlesen, die die Nachricht mit der Stimme des Telefons spricht, offline.</string>
+    <string name="big_speak">Sprechen</string>
+    <string name="big_listening">Ich höre…</string>
+    <string name="big_tap_to_stop">Tippen zum Beenden</string>
+    <string name="big_writing">Ich schreibe…</string>
+    <string name="big_edit_listening">Sagen, was ändern</string>
+    <string name="big_edit_then_tap">dann Ändern tippen</string>
+    <string name="big_editing">Ich ändere…</string>
+    <string name="big_edited">✔ Geändert</string>
+    <string name="big_edit">Ändern</string>
+    <string name="big_paste">Einfügen</string>
+    <string name="big_clipboard">Zwischenablage</string>
+    <string name="big_read">Vorlesen</string>
+    <string name="big_read_stop">Stopp</string>
+    <string name="big_read_nothing">Nichts zum Vorlesen</string>
+    <string name="big_read_unavailable">Keine Stimme</string>
+    <string name="big_undo">Rückgängig</string>
+    <string name="big_redo">Wiederholen</string>
+    <string name="big_delete">Löschen</string>
+    <string name="big_delete_desc">Löschen: tippen für einen Buchstaben, halten für das letzte Wort, weiter halten löscht alles</string>
+    <string name="big_cleared">Nachricht gelöscht</string>
+    <string name="big_cleared_undo">Rückgängig</string>
+    <string name="big_space">Leerzeichen</string>
+    <string name="big_send">Senden</string>
+    <string name="big_enter">Eingabe</string>
+    <string name="big_search">Suchen</string>
+    <string name="big_go">Los</string>
+    <string name="big_next">Weiter</string>
+    <string name="big_clip_title">Zuletzt kopiert · tippen zum Einfügen</string>
+    <string name="big_clip_empty">Noch nichts kopiert</string>
+    <string name="big_clip_back">Zurück</string>
+    <string name="big_model_english">Sprachmodell: Englisch. Tippen für mehrsprachig.</string>
+    <string name="big_model_multi">Sprachmodell: mehrsprachig. Tippen für Englisch.</string>
+    <string name="big_next_layout">Nächste Tastatur: %1$s</string>
+    <string name="big_board_desc">Tasten: drücken, zur richtigen Taste gleiten, loslassen zum Tippen</string>
+    <string-array name="big_keys_default_replies">
+        <item>Ja</item>
+        <item>Nein</item>
+        <item>Danke</item>
+        <item>Bin unterwegs</item>
+        <item>Ich rufe dich an</item>
+        <item>Hab dich lieb</item>
+    </string-array>
 </resources>

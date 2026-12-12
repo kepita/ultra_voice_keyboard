@@ -70,6 +70,10 @@ public class RustInputMethodService extends InputMethodService {
     private View recordTarget;
     /** What a voice edit understood, across the top of the keys. */
     private VoiceEditPanel voiceEditPanel;
+    /** Big keys, in place of the usual keys while that setting is on; null otherwise. */
+    private BigKeysView bigKeys;
+    /** The Big keys settings the view was built with (rebuilt when they change). */
+    private long bigKeysStamp;
     /** Auto Fix A/B (debug mode): both answers over the keys. */
     private AbPanel abPanel;
     /** The A/B Auto Fix shown in {@link #abPanel}, or null. */
@@ -344,6 +348,7 @@ public class RustInputMethodService extends InputMethodService {
             // Number pad and the 123 key that opens it.
             // The other layouts, and the keys that open them.
             panel = view.findViewById(R.id.ime_panel);
+            setUpBigKeys((LinearLayout) view);
             view.findViewById(R.id.ime_layout_switch).setOnClickListener(v -> switchLayout(LAYOUT_NUMBERS));
             view.findViewById(R.id.ime_letters_key).setOnClickListener(v -> switchLayout(LAYOUT_LETTERS));
             view.findViewById(R.id.ime_symbols_key).setOnClickListener(v -> switchLayout(LAYOUT_SYMBOLS));
@@ -386,6 +391,21 @@ public class RustInputMethodService extends InputMethodService {
             });
 
             updateUiState();
+            if (statusView != null) {
+                // Big keys show the status on their Speak key.
+                statusView.addTextChangedListener(new android.text.TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) { }
+
+                    @Override
+                    public void afterTextChanged(android.text.Editable s) {
+                        refreshBigKeys();
+                    }
+                });
+            }
             // A rebuilt view (theme change) during a recording keeps showing it.
             if (isRecording) {
                 updateRecordButtonUI(true);
@@ -695,6 +715,7 @@ public class RustInputMethodService extends InputMethodService {
         super.onWindowHidden();
         windowVisible = false;
         showClipboardPanel(false);
+        if (bigKeys != null) bigKeys.onHidden();
         if (voiceEditPanel != null) voiceEditPanel.hide();
         if (abPanel != null) abPanel.hide();
         dismissPunctuation();
@@ -760,8 +781,11 @@ public class RustInputMethodService extends InputMethodService {
         // Rebuild the keyboard if the theme preference changed while this
         // (long-lived) keyboard service stayed alive, so it matches the app
         // setting.
+        // Also when Big keys was turned on or off, or its settings changed.
         if (inputView != null
-                && ThemePrefs.isNight(ThemePrefs.wrapForNight(this, ThemePrefs.getMode(this))) != viewIsNight) {
+                && (ThemePrefs.isNight(ThemePrefs.wrapForNight(this, ThemePrefs.getMode(this))) != viewIsNight
+                        || BigKeysPrefs.isEnabled(this) != (bigKeys != null)
+                        || (bigKeys != null && BigKeysPrefs.stamp(this) != bigKeysStamp))) {
             View rebuilt = onCreateInputView();
             setInputView(rebuilt);
             // The window already dispatched its insets to the old view; ask
@@ -783,9 +807,11 @@ public class RustInputMethodService extends InputMethodService {
             int layout = inputClass == EditorInfo.TYPE_CLASS_NUMBER
                     || inputClass == EditorInfo.TYPE_CLASS_PHONE ? LAYOUT_NUMBERS
                     : info != null && OPEN_ON_LETTERS.equals(info.privateImeOptions) ? LAYOUT_LETTERS
+                    : bigKeys != null && !BigKeysPrefs.startOnSpeak(this) ? LAYOUT_LETTERS
                     : LAYOUT_VOICE;
             switchLayout(layout, Metrics.SwitchedBy.AUTO);
         }
+        if (bigKeys != null) bigKeys.setEnterLabel(bigEnterLabel(info));
         // A field is focused and the input connection is live again — commit any
         // text that finished transcribing while nothing was focused.
         flushPendingText();
@@ -902,6 +928,7 @@ public class RustInputMethodService extends InputMethodService {
                 ? R.string.ime_model_english_short : R.string.ime_model_international_short);
         modelKey.setContentDescription(getString(english
                 ? R.string.model_choice_english : R.string.model_choice_international));
+        refreshBigKeys();
     }
 
     /**
@@ -1001,7 +1028,7 @@ public class RustInputMethodService extends InputMethodService {
     private static final String SPACED_MARKS = "!?;:…";
 
     /** What a vowel's long press offers on the letters keyboard (French, Dutch, German…). */
-    private static final java.util.Map<String, String[]> ACCENTS = new java.util.HashMap<>();
+    static final java.util.Map<String, String[]> ACCENTS = new java.util.HashMap<>();
     static {
         ACCENTS.put("a", new String[] {"à", "â", "ä", "á", "æ"});
         ACCENTS.put("e", new String[] {"é", "è", "ê", "ë"});
@@ -1031,6 +1058,9 @@ public class RustInputMethodService extends InputMethodService {
                 && layoutMode == LAYOUT_VOICE) {
             return Metrics.Layout.CLIPBOARD;
         }
+        if (bigKeys != null && bigKeys.isClipboardShown() && layoutMode == LAYOUT_VOICE) {
+            return Metrics.Layout.CLIPBOARD;
+        }
         switch (layoutMode) {
             case LAYOUT_NUMBERS: return Metrics.Layout.NUMBERS;
             case LAYOUT_LETTERS: return Metrics.Layout.LETTERS;
@@ -1054,6 +1084,13 @@ public class RustInputMethodService extends InputMethodService {
         }
         if (mode != LAYOUT_VOICE) showClipboardPanel(false);
         dismissPunctuation();
+        if (bigKeys != null) {
+            // Big keys have no emoji page: the favourites are on the speak screen.
+            if (mode == LAYOUT_EMOJI) mode = LAYOUT_VOICE;
+            layoutMode = mode;
+            bigKeys.show(mode);
+            return;
+        }
         layoutMode = mode;
         boolean voice = mode == LAYOUT_VOICE;
         if (!voice) buildPanel(mode);
@@ -1470,6 +1507,192 @@ public class RustInputMethodService extends InputMethodService {
         ic.commitText(text, 1);
     }
 
+    // --- Big keys ---------------------------------------------------------------
+
+    /**
+     * With Big keys on: its view in place of the usual keys (which stay, hidden,
+     * so everything that updates them keeps working), as tall as the setting.
+     */
+    private void setUpBigKeys(LinearLayout root) {
+        bigKeys = null;
+        bigKeysStamp = BigKeysPrefs.stamp(this);
+        if (!BigKeysPrefs.isEnabled(this)) return;
+        float dp = getResources().getDisplayMetrics().density;
+        int pad = Math.round(6 * dp);
+        root.setPadding(pad, pad, pad, pad);
+        int screen = getResources().getDisplayMetrics().heightPixels;
+        float share = BigKeysPrefs.isLarge(this) ? 0.44f : 0.36f;
+        int height = Math.round(Math.max(screen * share - 2 * pad, 220 * dp));
+        bigKeys = new BigKeysView(root.getContext(), new BigKeysHost(), height);
+        root.addView(bigKeys);
+        root.findViewById(R.id.ime_main_area).setVisibility(View.GONE);
+        root.findViewById(R.id.ime_bottom_row).setVisibility(View.GONE);
+        panel.setVisibility(View.GONE);
+    }
+
+    /** What the Big keys show: the Speak and Edit keys' states, EN / MULTI. */
+    private void refreshBigKeys() {
+        if (bigKeys == null) return;
+        int state;
+        if (isRecording) {
+            state = voiceEditPending ? BigKeysView.SPEAK_EDIT_LISTENING : BigKeysView.SPEAK_LISTENING;
+        } else if (voiceEditRunning) {
+            state = BigKeysView.SPEAK_EDITING;
+        } else if (dictationBusy() || cleanupRunning) {
+            state = BigKeysView.SPEAK_WRITING;
+        } else {
+            state = BigKeysView.SPEAK_IDLE;
+        }
+        CharSequence note = null;
+        if (state == BigKeysView.SPEAK_IDLE && statusView != null) {
+            // A message worth reading (an error, nothing heard, no model…);
+            // not the usual "Tap to record".
+            String status = statusView.getText().toString();
+            if (!status.isEmpty() && !status.equals(getString(R.string.ime_tap_to_record))
+                    && !status.equals(getString(R.string.voice_processing))) {
+                note = status;
+            }
+        }
+        bigKeys.setSpeak(state, note);
+        bigKeys.setSpeakEnabled(recordTarget == null || recordTarget.isEnabled());
+        boolean editBusy = voiceEditRunning || dictationBusy() || (isRecording && !voiceEditPending);
+        bigKeys.setEditKey(LlmStore.hasModel(this), isRecording && voiceEditPending, !editBusy);
+        boolean offered = ModelStore.hasEnglishModel(this);
+        bigKeys.setModel(offered, offered && ModelStore.useEnglish(this),
+                modelKey == null || modelKey.isEnabled());
+    }
+
+    /** The Big keys send key's name: the editor's action, or Enter. */
+    private static int bigEnterLabel(EditorInfo info) {
+        if (info == null || (info.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) != 0) {
+            return R.string.big_enter;
+        }
+        switch (info.imeOptions & EditorInfo.IME_MASK_ACTION) {
+            case EditorInfo.IME_ACTION_SEND: return R.string.big_send;
+            case EditorInfo.IME_ACTION_SEARCH: return R.string.big_search;
+            case EditorInfo.IME_ACTION_GO: return R.string.big_go;
+            case EditorInfo.IME_ACTION_NEXT: return R.string.big_next;
+            default: return R.string.big_enter;
+        }
+    }
+
+    /**
+     * , . ? ! of the Big keys, spaced like the full stop key. On a French
+     * phone ? and ! get the narrow no-break space before them ("Oui ?").
+     */
+    private void typeBigMark(String mark) {
+        boolean french = "fr".equals(getResources().getConfiguration().getLocales().get(0).getLanguage());
+        if (!french || !("?".equals(mark) || "!".equals(mark)) || plainPunctuationField()) {
+            typePunctuation(mark);
+            return;
+        }
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        outcomes.onEdit(Metrics.Edit.KEY);
+        ic.beginBatchEdit();
+        CharSequence selected = ic.getSelectedText(0);
+        CharSequence before = ic.getTextBeforeCursor(8, 0);
+        boolean wordBefore = false;
+        if (before != null && before.length() > 0) {
+            int spaces = 0;
+            while (spaces < before.length() && isSpace(before.charAt(before.length() - 1 - spaces))) spaces++;
+            wordBefore = spaces < before.length();
+            if (wordBefore && spaces > 0 && (selected == null || selected.length() == 0)) {
+                ic.deleteSurroundingText(spaces, 0);
+            }
+        }
+        CharSequence after = ic.getTextAfterCursor(1, 0);
+        boolean spaceAfter = new java.io.File(getFilesDir(), FULL_STOP_SPACE_OFF).exists()
+                || (after != null && after.length() > 0 && Character.isWhitespace(after.charAt(0)));
+        ic.commitText((wordBefore ? "\u202F" : "") + mark + (spaceAfter ? "" : " "), 1);
+        ic.endBatchEdit();
+    }
+
+    private static boolean isSpace(char c) {
+        return c == ' ' || c == '\u00A0' || c == '\u202F';
+    }
+
+    /** What the Big keys ask of the keyboard. */
+    private final class BigKeysHost implements BigKeysView.Host {
+        @Override
+        public InputConnection ic() {
+            return getCurrentInputConnection();
+        }
+
+        @Override
+        public void type(String text) {
+            commitKey(text);
+        }
+
+        @Override
+        public void deleteBackward() {
+            RustInputMethodService.this.deleteBackward();
+        }
+
+        @Override
+        public void pressEnter() {
+            RustInputMethodService.this.pressEnter();
+        }
+
+        @Override
+        public void undoRedo(boolean redo) {
+            sendUndoRedo(redo);
+        }
+
+        @Override
+        public void paste() {
+            pasteClipboard();
+        }
+
+        @Override
+        public void insertClip(String text) {
+            InputConnection ic = getCurrentInputConnection();
+            if (ic == null) return;
+            outcomes.onEdit(Metrics.Edit.PASTE);
+            sealUndoStep(ic);
+            ic.commitText(text, 1);
+            sealUndoStep(ic);
+        }
+
+        @Override
+        public void punctuation(String mark) {
+            typeBigMark(mark);
+        }
+
+        @Override
+        public void speakKey() {
+            // The same as the round record button: start, or stop and write.
+            if (recordTarget != null) recordTarget.performClick();
+        }
+
+        @Override
+        public void voiceEditKey() {
+            onVoiceEditKey();
+        }
+
+        @Override
+        public void switchModel() {
+            RustInputMethodService.this.switchModel();
+        }
+
+        @Override
+        public void switchLayout(int mode) {
+            RustInputMethodService.this.switchLayout(mode);
+        }
+
+        @Override
+        public void clipboardShown(boolean shown) {
+            Metrics.recordSwitch(RustInputMethodService.this,
+                    shown ? Metrics.Layout.VOICE : Metrics.Layout.CLIPBOARD,
+                    shown ? Metrics.Layout.CLIPBOARD : Metrics.Layout.VOICE, Metrics.SwitchedBy.KEY);
+        }
+
+        @Override
+        public void anyKey() {
+            dismissPunctuation();
+        }
+    }
+
     // --- Clipboard, paste, settings -----------------------------------------
 
     /**
@@ -1482,9 +1705,11 @@ public class RustInputMethodService extends InputMethodService {
         android.content.ClipboardManager cm = getSystemService(android.content.ClipboardManager.class);
         if (cm == null) return;
         try {
-            if (ClipboardHistory.add(this, cm.getPrimaryClip())
-                    && clipboardPanel != null && clipboardPanel.getVisibility() == View.VISIBLE) {
-                refreshClipboardList();
+            if (ClipboardHistory.add(this, cm.getPrimaryClip())) {
+                if (clipboardPanel != null && clipboardPanel.getVisibility() == View.VISIBLE) {
+                    refreshClipboardList();
+                }
+                if (bigKeys != null) bigKeys.clipboardChanged();
             }
         } catch (RuntimeException e) {
             // Clipboard access denied (not the active keyboard) or a bad clip.
@@ -1741,7 +1966,7 @@ public class RustInputMethodService extends InputMethodService {
             modelKey.setEnabled(enabled);
             modelKey.setAlpha(enabled ? 1f : 0.5f);
         }
-
+        refreshBigKeys();
     }
 
     // Called from Rust
@@ -1807,6 +2032,7 @@ public class RustInputMethodService extends InputMethodService {
         boolean busy = isRecording || cleanupRunning || dictationBusy() || alreadyClean;
         cleanupButton.setEnabled(!busy);
         cleanupButton.setAlpha(busy ? 0.4f : 1f);
+        refreshBigKeys();
     }
 
     /**
@@ -2174,6 +2400,7 @@ public class RustInputMethodService extends InputMethodService {
         updateCleanupKey();
         if (statusView != null) statusView.setText(R.string.ime_voice_edit_running);
         if (voiceEditPanel != null) voiceEditPanel.showEditing(instruction);
+        if (bigKeys != null) bigKeys.setEditInstruction(instruction);
         long editStarted = SystemClock.elapsedRealtime();
         LlmEngine.edit(this, original, instruction.trim(), (result, error) -> {
             voiceEditRunning = false;
@@ -2206,6 +2433,7 @@ public class RustInputMethodService extends InputMethodService {
             outcomes.start(edit);
             if (statusView != null) statusView.setText(R.string.ime_tap_to_record);
             if (voiceEditPanel != null) voiceEditPanel.showApplied(instruction);
+            if (bigKeys != null) bigKeys.showEdited(instruction);
         });
     }
 

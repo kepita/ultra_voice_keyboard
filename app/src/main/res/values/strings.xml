@@ -406,4 +406,72 @@
 
     <!-- Two messages on two lines (a message and its hint), in either order a translation needs. -->
     <string name="two_lines" translatable="false">%1$s\n%2$s</string>
+
+    <!-- Big keys: the keyboard for big fingers (BigKeysView) and its settings (BigKeysActivity). -->
+    <string name="big_keys_title">Big keys</string>
+    <string name="big_keys_card_desc">For big fingers and shaky hands: a screen to speak, tall letters, fewer small buttons.</string>
+    <string name="btn_big_keys_open">Big keys settings</string>
+    <string name="big_keys_size">Key size</string>
+    <string name="big_keys_size_normal">Normal</string>
+    <string name="big_keys_size_large">Large</string>
+    <string name="big_keys_letters">Letters</string>
+    <string name="big_keys_lift">Type when the finger lifts</string>
+    <string name="big_keys_lift_desc">Shows the key under the finger; slide to the right one, then let go.</string>
+    <string name="big_keys_start_speak">Start on speaking</string>
+    <string name="big_keys_start_speak_desc">The keyboard opens on the Speak screen.</string>
+    <string name="big_keys_speak_screen">Speak screen</string>
+    <string name="big_keys_replies">Quick replies</string>
+    <string name="big_keys_replies_hint">Six phrases, one key each, in this order. Leave one empty to get the suggestion back. When both voice models are installed, the 6th makes room for the EN / MULTI key.</string>
+    <string name="big_keys_reply_n">Quick reply %1$d</string>
+    <string name="big_keys_emoji">Favourite emoji</string>
+    <string name="big_keys_emoji_hint">Tap one to change it.</string>
+    <string name="big_keys_emoji_n">Favourite emoji %1$d</string>
+    <string name="big_keys_read">Read aloud</string>
+    <string name="big_keys_read_desc">A Read key that says the message with the phone\'s voice, offline.</string>
+    <string name="big_speak">Speak</string>
+    <string name="big_listening">Listening…</string>
+    <string name="big_tap_to_stop">Tap to stop</string>
+    <string name="big_writing">Writing…</string>
+    <string name="big_edit_listening">Say what to change</string>
+    <string name="big_edit_then_tap">then tap Edit</string>
+    <string name="big_editing">Editing…</string>
+    <string name="big_edited">✔ Edited</string>
+    <string name="big_edit">Edit</string>
+    <string name="big_paste">Paste</string>
+    <string name="big_clipboard">Clipboard</string>
+    <string name="big_read">Read</string>
+    <string name="big_read_stop">Stop</string>
+    <string name="big_read_nothing">Nothing to read</string>
+    <string name="big_read_unavailable">No voice</string>
+    <string name="big_undo">Undo</string>
+    <string name="big_redo">Redo</string>
+    <string name="big_delete">Delete</string>
+    <string name="big_delete_desc">Delete: tap for a letter, hold for the last word, keep holding to clear everything</string>
+    <string name="big_cleared">Message cleared</string>
+    <string name="big_cleared_undo">Undo</string>
+    <string name="big_space">space</string>
+    <string name="big_send">Send</string>
+    <string name="big_enter">Enter</string>
+    <string name="big_search">Search</string>
+    <string name="big_go">Go</string>
+    <string name="big_next">Next</string>
+    <string name="big_clip_title">Copied recently · tap to add</string>
+    <string name="big_clip_empty">Nothing copied yet</string>
+    <string name="big_clip_back">Back</string>
+    <string name="big_model_english">Voice model: English. Tap for multilingual.</string>
+    <string name="big_model_multi">Voice model: multilingual. Tap for English.</string>
+    <string name="big_next_layout">Next keyboard: %1$s</string>
+    <string name="big_board_desc">Keys: press, slide to the right key, lift to type</string>
+    <string name="big_layout_symbols_short" translatable="false">@#€</string>
+    <string name="big_keys_azerty" translatable="false">AZERTY</string>
+    <string name="big_keys_qwerty" translatable="false">QWERTY</string>
+    <!-- The speak screen's quick replies until the user writes their own: short and everyday. -->
+    <string-array name="big_keys_default_replies">
+        <item>Yes</item>
+        <item>No</item>
+        <item>Thanks</item>
+        <item>On my way</item>
+        <item>I\'ll call you</item>
+        <item>Love you</item>
+    </string-array>
 </resources>

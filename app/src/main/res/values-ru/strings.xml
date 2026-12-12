@@ -343,4 +343,68 @@
         <item quantity="many">%d фраз</item>
         <item quantity="other">%d фразы</item>
     </plurals>
+
+    <!-- Big keys: the keyboard for big fingers (BigKeysView) and its settings (BigKeysActivity). -->
+    <string name="big_keys_title">Крупные клавиши</string>
+    <string name="big_keys_card_desc">Для крупных пальцев и дрожащих рук: экран для речи, высокие буквы, меньше мелких кнопок.</string>
+    <string name="btn_big_keys_open">Настройки крупных клавиш</string>
+    <string name="big_keys_size">Размер клавиш</string>
+    <string name="big_keys_size_normal">Обычные</string>
+    <string name="big_keys_size_large">Крупные</string>
+    <string name="big_keys_letters">Буквы</string>
+    <string name="big_keys_lift">Ввод при отрыве пальца</string>
+    <string name="big_keys_lift_desc">Показывает клавишу под пальцем; сдвиньте на нужную и отпустите.</string>
+    <string name="big_keys_start_speak">Начинать с речи</string>
+    <string name="big_keys_start_speak_desc">Клавиатура открывается на экране «Говорить».</string>
+    <string name="big_keys_speak_screen">Экран «Говорить»</string>
+    <string name="big_keys_replies">Быстрые ответы</string>
+    <string name="big_keys_replies_hint">Шесть фраз, по клавише на каждую, в этом порядке. Оставьте пустой, чтобы вернуть подсказку. Если установлены обе голосовые модели, 6-я уступает место клавише EN / MULTI.</string>
+    <string name="big_keys_reply_n">Быстрый ответ %1$d</string>
+    <string name="big_keys_emoji">Любимые эмодзи</string>
+    <string name="big_keys_emoji_hint">Нажмите, чтобы сменить.</string>
+    <string name="big_keys_emoji_n">Любимый эмодзи %1$d</string>
+    <string name="big_keys_read">Чтение вслух</string>
+    <string name="big_keys_read_desc">Клавиша «Читать» произносит сообщение голосом телефона, офлайн.</string>
+    <string name="big_speak">Говорить</string>
+    <string name="big_listening">Слушаю…</string>
+    <string name="big_tap_to_stop">Нажмите, чтобы остановить</string>
+    <string name="big_writing">Пишу…</string>
+    <string name="big_edit_listening">Скажите, что изменить</string>
+    <string name="big_edit_then_tap">затем нажмите «Изменить»</string>
+    <string name="big_editing">Изменяю…</string>
+    <string name="big_edited">✔ Изменено</string>
+    <string name="big_edit">Изменить</string>
+    <string name="big_paste">Вставить</string>
+    <string name="big_clipboard">Буфер обмена</string>
+    <string name="big_read">Читать</string>
+    <string name="big_read_stop">Стоп</string>
+    <string name="big_read_nothing">Нечего читать</string>
+    <string name="big_read_unavailable">Нет голоса</string>
+    <string name="big_undo">Отменить</string>
+    <string name="big_redo">Повторить</string>
+    <string name="big_delete">Удалить</string>
+    <string name="big_delete_desc">Удалить: нажмите для буквы, удерживайте для последнего слова, ещё дольше — чтобы стереть всё</string>
+    <string name="big_cleared">Сообщение стёрто</string>
+    <string name="big_cleared_undo">Отменить</string>
+    <string name="big_space">пробел</string>
+    <string name="big_send">Отправить</string>
+    <string name="big_enter">Ввод</string>
+    <string name="big_search">Найти</string>
+    <string name="big_go">Перейти</string>
+    <string name="big_next">Далее</string>
+    <string name="big_clip_title">Недавно скопировано · нажмите, чтобы добавить</string>
+    <string name="big_clip_empty">Пока ничего не скопировано</string>
+    <string name="big_clip_back">Назад</string>
+    <string name="big_model_english">Голосовая модель: английская. Нажмите для многоязычной.</string>
+    <string name="big_model_multi">Голосовая модель: многоязычная. Нажмите для английской.</string>
+    <string name="big_next_layout">Следующая клавиатура: %1$s</string>
+    <string name="big_board_desc">Клавиши: нажмите, сдвиньте на нужную, отпустите для ввода</string>
+    <string-array name="big_keys_default_replies">
+        <item>Да</item>
+        <item>Нет</item>
+        <item>Спасибо</item>
+        <item>Уже еду</item>
+        <item>Я позвоню</item>
+        <item>Люблю</item>
+    </string-array>
 </resources>
