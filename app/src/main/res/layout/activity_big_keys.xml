@@ -107,20 +107,20 @@
                             app:selectionRequired="true">
 
                             <Button
+                                android:id="@+id/btn_big_normal"
+                                style="?attr/materialButtonOutlinedStyle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/big_keys_size_normal"/>
+
+                            <Button
                                 android:id="@+id/btn_big_large"
                                 style="?attr/materialButtonOutlinedStyle"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:text="@string/big_keys_size_large"/>
-
-                            <Button
-                                android:id="@+id/btn_big_extra"
-                                style="?attr/materialButtonOutlinedStyle"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="@string/big_keys_size_extra"/>
                         </com.google.android.material.button.MaterialButtonToggleGroup>
 
                         <TextView

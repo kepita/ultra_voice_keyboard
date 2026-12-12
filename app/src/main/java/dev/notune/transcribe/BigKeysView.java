@@ -172,8 +172,8 @@ final class BigKeysView extends FrameLayout {
     private boolean modelOffered;
 
     /**
-     * @param height the whole keyboard's height in pixels (Large or Extra
-     *               large): every layout has the same.
+     * @param height the whole keyboard's height in pixels (Normal or
+     *               Large): every layout has the same.
      */
     BigKeysView(Context ctx, Host host, int height) {
         super(ctx);

@@ -27,7 +27,7 @@ final class BigKeysPrefs {
     static final String[] EMOJI_CHOICES = {"❤️", "😘", "👍", "😂", "🙏", "😊", "🌹", "👋", "🎉", "😢"};
 
     private static final String ENABLED = "enabled";
-    private static final String EXTRA_LARGE = "extra_large";
+    private static final String LARGE = "large";
     private static final String QWERTY = "qwerty";
     private static final String LIFT_TO_TYPE = "lift_to_type";
     private static final String START_ON_SPEAK = "start_on_speak";
@@ -41,9 +41,9 @@ final class BigKeysPrefs {
         return load(c).getProperty(ENABLED, "false").equals("true");
     }
 
-    /** Large: about half the screen's height; Extra large: a bit more. */
-    static boolean isExtraLarge(Context c) {
-        return load(c).getProperty(EXTRA_LARGE, "false").equals("true");
+    /** Normal: about a third of the screen's height; Large: a bit more. */
+    static boolean isLarge(Context c) {
+        return load(c).getProperty(LARGE, "false").equals("true");
     }
 
     /** AZERTY unless chosen otherwise; QWERTY by default where French isn't the phone's language. */
@@ -97,7 +97,7 @@ final class BigKeysPrefs {
     }
 
     static void setEnabled(Context c, boolean on) { set(c, ENABLED, on); }
-    static void setExtraLarge(Context c, boolean on) { set(c, EXTRA_LARGE, on); }
+    static void setLarge(Context c, boolean on) { set(c, LARGE, on); }
     static void setQwerty(Context c, boolean on) { set(c, QWERTY, on); }
     static void setLiftToType(Context c, boolean on) { set(c, LIFT_TO_TYPE, on); }
     static void setStartOnSpeak(Context c, boolean on) { set(c, START_ON_SPEAK, on); }

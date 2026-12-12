@@ -1521,7 +1521,7 @@ public class RustInputMethodService extends InputMethodService {
         int pad = Math.round(6 * dp);
         root.setPadding(pad, pad, pad, pad);
         int screen = getResources().getDisplayMetrics().heightPixels;
-        float share = BigKeysPrefs.isExtraLarge(this) ? 0.60f : 0.52f;
+        float share = BigKeysPrefs.isLarge(this) ? 0.44f : 0.36f;
         int height = Math.round(Math.max(screen * share - 2 * pad, 220 * dp));
         bigKeys = new BigKeysView(root.getContext(), new BigKeysHost(), height);
         root.addView(bigKeys);

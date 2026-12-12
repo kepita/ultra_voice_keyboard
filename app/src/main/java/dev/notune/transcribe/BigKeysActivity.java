@@ -48,9 +48,9 @@ public class BigKeysActivity extends AppCompatActivity {
         });
 
         MaterialButtonToggleGroup size = findViewById(R.id.toggle_big_size);
-        size.check(BigKeysPrefs.isExtraLarge(this) ? R.id.btn_big_extra : R.id.btn_big_large);
+        size.check(BigKeysPrefs.isLarge(this) ? R.id.btn_big_large : R.id.btn_big_normal);
         size.addOnButtonCheckedListener((g, id, checked) -> {
-            if (checked) BigKeysPrefs.setExtraLarge(this, id == R.id.btn_big_extra);
+            if (checked) BigKeysPrefs.setLarge(this, id == R.id.btn_big_large);
         });
 
         MaterialButtonToggleGroup letters = findViewById(R.id.toggle_big_letters);

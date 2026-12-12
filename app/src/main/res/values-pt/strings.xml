@@ -345,8 +345,8 @@
     <string name="big_keys_card_desc">Para dedos grandes e mãos trémulas: um ecrã para falar, letras altas, menos botões pequenos.</string>
     <string name="btn_big_keys_open">Definições de teclas grandes</string>
     <string name="big_keys_size">Tamanho das teclas</string>
+    <string name="big_keys_size_normal">Normal</string>
     <string name="big_keys_size_large">Grande</string>
-    <string name="big_keys_size_extra">Muito grande</string>
     <string name="big_keys_letters">Letras</string>
     <string name="big_keys_lift">Escrever ao levantar o dedo</string>
     <string name="big_keys_lift_desc">Mostra a tecla sob o dedo; deslize até à certa e solte.</string>
