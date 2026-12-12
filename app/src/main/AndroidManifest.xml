@@ -20,6 +20,11 @@
         <intent>
             <action android:name="android.view.InputMethod" />
         </intent>
+        <!-- The Big keys Read key speaks with the phone's own text-to-speech
+             engine, which this app must be able to see to bind to it. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application
@@ -62,6 +67,14 @@
         <activity
             android:name=".DictionaryActivity"
             android:label="@string/dictionary_title"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />
+
+        <!-- Big keys: the keyboard for big fingers -->
+        <activity
+            android:name=".BigKeysActivity"
+            android:label="@string/big_keys_title"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />

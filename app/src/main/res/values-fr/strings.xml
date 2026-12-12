@@ -339,4 +339,68 @@
         <item quantity="other">%d expressions</item>
         <item quantity="many">%d expressions</item>
     </plurals>
+
+    <!-- Big keys: the keyboard for big fingers (BigKeysView) and its settings (BigKeysActivity). -->
+    <string name="big_keys_title">Grandes touches</string>
+    <string name="big_keys_card_desc">Pour les gros doigts et les mains qui tremblent : un écran pour parler, des lettres hautes, moins de petits boutons.</string>
+    <string name="btn_big_keys_open">Réglages des grandes touches</string>
+    <string name="big_keys_size">Taille des touches</string>
+    <string name="big_keys_size_large">Grande</string>
+    <string name="big_keys_size_extra">Très grande</string>
+    <string name="big_keys_letters">Lettres</string>
+    <string name="big_keys_lift">Taper quand le doigt se lève</string>
+    <string name="big_keys_lift_desc">Montre la touche sous le doigt ; glissez jusqu\'à la bonne, puis relâchez.</string>
+    <string name="big_keys_start_speak">Commencer par parler</string>
+    <string name="big_keys_start_speak_desc">Le clavier s\'ouvre sur l\'écran Parler.</string>
+    <string name="big_keys_speak_screen">Écran Parler</string>
+    <string name="big_keys_replies">Réponses rapides</string>
+    <string name="big_keys_replies_hint">Six phrases, une touche chacune, dans cet ordre. Videz-en une pour retrouver la suggestion. Quand les deux modèles vocaux sont installés, la 6e laisse sa place à la touche EN / MULTI.</string>
+    <string name="big_keys_reply_n">Réponse rapide %1$d</string>
+    <string name="big_keys_emoji">Émojis favoris</string>
+    <string name="big_keys_emoji_hint">Touchez-en un pour le changer.</string>
+    <string name="big_keys_emoji_n">Émoji favori %1$d</string>
+    <string name="big_keys_read">Lecture à voix haute</string>
+    <string name="big_keys_read_desc">Une touche Lire qui dit le message avec la voix du téléphone, hors ligne.</string>
+    <string name="big_speak">Parler</string>
+    <string name="big_listening">J\'écoute…</string>
+    <string name="big_tap_to_stop">Touchez pour arrêter</string>
+    <string name="big_writing">J\'écris…</string>
+    <string name="big_edit_listening">Dites quoi changer</string>
+    <string name="big_edit_then_tap">puis touchez Modifier</string>
+    <string name="big_editing">Je modifie…</string>
+    <string name="big_edited">✔ Modifié</string>
+    <string name="big_edit">Modifier</string>
+    <string name="big_paste">Coller</string>
+    <string name="big_clipboard">Presse-papiers</string>
+    <string name="big_read">Lire</string>
+    <string name="big_read_stop">Stop</string>
+    <string name="big_read_nothing">Rien à lire</string>
+    <string name="big_read_unavailable">Pas de voix</string>
+    <string name="big_undo">Annuler</string>
+    <string name="big_redo">Rétablir</string>
+    <string name="big_delete">Effacer</string>
+    <string name="big_delete_desc">Effacer : touchez pour une lettre, maintenez pour le dernier mot, maintenez encore pour tout effacer</string>
+    <string name="big_cleared">Message effacé</string>
+    <string name="big_cleared_undo">Annuler</string>
+    <string name="big_space">espace</string>
+    <string name="big_send">Envoyer</string>
+    <string name="big_enter">Entrée</string>
+    <string name="big_search">Chercher</string>
+    <string name="big_go">OK</string>
+    <string name="big_next">Suivant</string>
+    <string name="big_clip_title">Copié récemment · touchez pour l\'ajouter</string>
+    <string name="big_clip_empty">Rien de copié pour l\'instant</string>
+    <string name="big_clip_back">Retour</string>
+    <string name="big_model_english">Modèle vocal : anglais. Touchez pour multilingue.</string>
+    <string name="big_model_multi">Modèle vocal : multilingue. Touchez pour anglais.</string>
+    <string name="big_next_layout">Clavier suivant : %1$s</string>
+    <string name="big_board_desc">Touches : appuyez, glissez jusqu\'à la bonne touche, relâchez pour taper</string>
+    <string-array name="big_keys_default_replies">
+        <item>Oui</item>
+        <item>Non</item>
+        <item>Merci</item>
+        <item>J\'arrive</item>
+        <item>Je t\'appelle</item>
+        <item>Bisous</item>
+    </string-array>
 </resources>
